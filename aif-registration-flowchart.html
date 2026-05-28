@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIF Registration Process - Flowchart</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a2e;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #fff;
+            font-size: 2.4em;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #7ec8e3;
+            font-size: 1.1em;
+            margin-bottom: 50px;
+        }
+
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #ccc;
+            font-size: 0.88em;
+        }
+
+        .legend-swatch {
+            width: 18px;
+            height: 18px;
+            border-radius: 4px;
+        }
+
+        .swatch-process { background: #4fc3f7; }
+        .swatch-decision { background: #ffb74d; }
+        .swatch-success { background: #66bb6a; }
+        .swatch-doc-legal { background: #ef5350; }
+        .swatch-doc-kyc { background: #ab47bc; }
+        .swatch-doc-financial { background: #26a69a; }
+        .swatch-doc-compliance { background: #5c6bc0; }
+        .swatch-doc-operational { background: #8d6e63; }
+
+        .flowchart-svg {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        svg {
+            display: block;
+            margin: 0 auto;
+        }
+
+        .process-box {
+            fill: #1e3a5f;
+            stroke: #4fc3f7;
+            stroke-width: 2.5;
+        }
+
+        .process-box:hover {
+            fill: #254d7a;
+            stroke-width: 3.5;
+        }
+
+        .decision-shape {
+            fill: #3e2a05;
+            stroke: #ffb74d;
+            stroke-width: 2.5;
+        }
+
+        .success-box {
+            fill: #1b4332;
+            stroke: #66bb6a;
+            stroke-width: 3;
+        }
+
+        .arrow-line {
+            stroke: #7ec8e3;
+            stroke-width: 2.5;
+            fill: none;
+            marker-end: url(#arrowhead);
+        }
+
+        .arrow-line-yes {
+            stroke: #66bb6a;
+            stroke-width: 2.5;
+            fill: none;
+            marker-end: url(#arrowhead-green);
+        }
+
+        .arrow-line-no {
+            stroke: #ef5350;
+            stroke-width: 2.5;
+            fill: none;
+            marker-end: url(#arrowhead-red);
+        }
+
+        .box-title {
+            fill: #fff;
+            font-size: 14px;
+            font-weight: 700;
+            text-anchor: middle;
+        }
+
+        .box-subtitle {
+            fill: #b0bec5;
+            font-size: 11px;
+            text-anchor: middle;
+        }
+
+        .step-num {
+            fill: #4fc3f7;
+            font-size: 11px;
+            font-weight: 700;
+            text-anchor: middle;
+        }
+
+        .decision-text {
+            fill: #ffb74d;
+            font-size: 13px;
+            font-weight: 700;
+            text-anchor: middle;
+        }
+
+        .decision-sub {
+            fill: #ffe0b2;
+            font-size: 10.5px;
+            text-anchor: middle;
+        }
+
+        .path-label {
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .path-yes { fill: #66bb6a; }
+        .path-no { fill: #ef5350; }
+
+        .success-text {
+            fill: #fff;
+            font-size: 14px;
+            font-weight: 700;
+            text-anchor: middle;
+        }
+
+        .success-sub {
+            fill: #a5d6a7;
+            font-size: 11px;
+            text-anchor: middle;
+        }
+
+        .doc-panel {
+            position: relative;
+            margin-top: 30px;
+        }
+
+        .doc-section {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-bottom: 20px;
+        }
+
+        .doc-section-title {
+            color: #fff;
+            font-size: 1.1em;
+            font-weight: 700;
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .doc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 10px;
+        }
+
+        .doc-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.88em;
+            color: #e0e0e0;
+        }
+
+        .doc-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .doc-legal { background: rgba(239, 83, 80, 0.1); border: 1px solid rgba(239, 83, 80, 0.3); }
+        .doc-legal .doc-dot { background: #ef5350; }
+
+        .doc-kyc { background: rgba(171, 71, 188, 0.1); border: 1px solid rgba(171, 71, 188, 0.3); }
+        .doc-kyc .doc-dot { background: #ab47bc; }
+
+        .doc-financial { background: rgba(38, 166, 154, 0.1); border: 1px solid rgba(38, 166, 154, 0.3); }
+        .doc-financial .doc-dot { background: #26a69a; }
+
+        .doc-compliance { background: rgba(92, 107, 192, 0.1); border: 1px solid rgba(92, 107, 192, 0.3); }
+        .doc-compliance .doc-dot { background: #5c6bc0; }
+
+        .doc-operational { background: rgba(141, 110, 99, 0.1); border: 1px solid rgba(141, 110, 99, 0.3); }
+        .doc-operational .doc-dot { background: #8d6e63; }
+
+        .step-ref {
+            display: inline-block;
+            background: rgba(79, 195, 247, 0.15);
+            color: #4fc3f7;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            font-weight: 600;
+            margin-left: 6px;
+        }
+
+        .fee-info {
+            display: flex;
+            gap: 16px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .fee-badge {
+            background: rgba(79, 195, 247, 0.1);
+            border: 1px solid rgba(79, 195, 247, 0.3);
+            color: #4fc3f7;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>AIF Registration Process</h1>
+        <p class="subtitle">SEBI (Alternative Investment Funds) Regulations, 2012</p>
+
+        <div class="legend">
+            <div class="legend-item"><div class="legend-swatch swatch-process"></div>Process Step</div>
+            <div class="legend-item"><div class="legend-swatch swatch-decision"></div>Decision Point</div>
+            <div class="legend-item"><div class="legend-swatch swatch-success"></div>Completion</div>
+            <div class="legend-item"><div class="legend-swatch swatch-doc-legal"></div>Legal Documents</div>
+            <div class="legend-item"><div class="legend-swatch swatch-doc-kyc"></div>KYC / Identity</div>
+            <div class="legend-item"><div class="legend-swatch swatch-doc-financial"></div>Financial Documents</div>
+            <div class="legend-item"><div class="legend-swatch swatch-doc-compliance"></div>Compliance Documents</div>
+            <div class="legend-item"><div class="legend-swatch swatch-doc-operational"></div>Operational Documents</div>
+        </div>
+
+        <div class="flowchart-svg">
+            <svg width="900" height="1580" viewBox="0 0 900 1580" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                        <polygon points="0 0, 10 3.5, 0 7" fill="#7ec8e3"/>
+                    </marker>
+                    <marker id="arrowhead-green" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                        <polygon points="0 0, 10 3.5, 0 7" fill="#66bb6a"/>
+                    </marker>
+                    <marker id="arrowhead-red" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                        <polygon points="0 0, 10 3.5, 0 7" fill="#ef5350"/>
+                    </marker>
+                    <filter id="glow">
+                        <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                        <feMerge>
+                            <feMergeNode in="coloredBlur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                </defs>
+
+                <!-- STEP 1 -->
+                <rect x="300" y="30" width="300" height="80" rx="12" ry="12" class="process-box"/>
+                <text x="450" y="58" class="step-num">STEP 1</text>
+                <text x="450" y="78" class="box-title">Determine AIF Category</text>
+                <text x="450" y="96" class="box-subtitle">Category I / II / III</text>
+                <line x1="450" y1="110" x2="450" y2="160" class="arrow-line"/>
+
+                <!-- STEP 2 -->
+                <rect x="275" y="160" width="350" height="80" rx="12" ry="12" class="process-box"/>
+                <text x="450" y="188" class="step-num">STEP 2</text>
+                <text x="450" y="208" class="box-title">Establish Legal Entity</text>
+                <text x="450" y="226" class="box-subtitle">Trust / Company / LLP / Body Corporate</text>
+                <line x1="450" y1="240" x2="450" y2="290" class="arrow-line"/>
+
+                <!-- STEP 3 -->
+                <rect x="275" y="290" width="350" height="80" rx="12" ry="12" class="process-box"/>
+                <text x="450" y="318" class="step-num">STEP 3</text>
+                <text x="450" y="338" class="box-title">Draft Private Placement</text>
+                <text x="450" y="356" class="box-subtitle">Memorandum (PPM)</text>
+                <line x1="450" y1="370" x2="450" y2="420" class="arrow-line"/>
+
+                <!-- STEP 4 -->
+                <rect x="250" y="420" width="400" height="80" rx="12" ry="12" class="process-box"/>
+                <text x="450" y="448" class="step-num">STEP 4</text>
+                <text x="450" y="468" class="box-title">Prepare Application &amp; Documents</text>
+                <text x="450" y="486" class="box-subtitle">Form A + Full Document Package</text>
+                <line x1="450" y1="500" x2="450" y2="550" class="arrow-line"/>
+
+                <!-- STEP 5 -->
+                <rect x="275" y="550" width="350" height="80" rx="12" ry="12" class="process-box"/>
+                <text x="450" y="578" class="step-num">STEP 5</text>
+                <text x="450" y="598" class="box-title">Submit to SEBI SI Portal</text>
+                <text x="450" y="616" class="box-subtitle">Pay Application Fee: &#x20B9;1,00,000</text>
+                <line x1="450" y1="630" x2="450" y2="700" class="arrow-line"/>
+
+                <!-- STEP 6: Decision -->
+                <polygon points="450,700 600,780 450,860 300,780" class="decision-shape"/>
+                <text x="450" y="765" class="decision-text">SEBI Review</text>
+                <text x="450" y="783" class="decision-sub">30-60 Days</text>
+                <text x="450" y="800" class="decision-sub">Approved?</text>
+
+                <!-- NO path -->
+                <line x1="300" y1="780" x2="180" y2="780" class="arrow-line-no"/>
+                <line x1="180" y1="780" x2="180" y2="590" stroke="#ef5350" stroke-width="2.5" fill="none"/>
+                <line x1="180" y1="590" x2="273" y2="590" class="arrow-line-no"/>
+                <text x="195" y="700" class="path-label path-no">Queries</text>
+                <text x="195" y="715" class="path-label path-no">Raised</text>
+
+                <!-- YES path -->
+                <line x1="450" y1="860" x2="450" y2="920" class="arrow-line-yes"/>
+                <text x="465" y="895" class="path-label path-yes">YES</text>
+
+                <!-- STEP 7 -->
+                <rect x="275" y="920" width="350" height="80" rx="12" ry="12" class="process-box"/>
+                <text x="450" y="948" class="step-num">STEP 7</text>
+                <text x="450" y="968" class="box-title">Pay Registration Fee</text>
+                <text x="450" y="986" class="box-subtitle">Cat I/II: &#x20B9;5L | Cat III: &#x20B9;15L</text>
+                <line x1="450" y1="1000" x2="450" y2="1060" class="arrow-line-yes"/>
+
+                <!-- STEP 8: Success -->
+                <rect x="250" y="1060" width="400" height="80" rx="12" ry="12" class="success-box" filter="url(#glow)"/>
+                <text x="450" y="1093" class="success-text">SEBI Registration Certificate</text>
+                <text x="450" y="1115" class="success-sub">AIF is officially registered &#10003;</text>
+                <line x1="450" y1="1140" x2="450" y2="1200" class="arrow-line"/>
+
+                <!-- STEP 9 -->
+                <rect x="250" y="1200" width="400" height="90" rx="12" ry="12" class="process-box"/>
+                <text x="450" y="1228" class="step-num">STEP 9</text>
+                <text x="450" y="1248" class="box-title">Post-Registration Compliance</text>
+                <text x="450" y="1268" class="box-subtitle">Fund Launch, Reporting &amp; Ongoing Compliance</text>
+                <text x="450" y="1282" class="box-subtitle">Quarterly/Annual SEBI filings</text>
+
+                <!-- Side annotations -->
+                <line x1="625" y1="200" x2="720" y2="200" stroke="#ef5350" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <text x="730" y="195" fill="#ef5350" font-size="10" font-weight="600">Legal Docs</text>
+                <text x="730" y="210" fill="#999" font-size="9">See below</text>
+
+                <line x1="650" y1="460" x2="720" y2="460" stroke="#5c6bc0" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <text x="730" y="455" fill="#5c6bc0" font-size="10" font-weight="600">Full Package</text>
+                <text x="730" y="470" fill="#999" font-size="9">See below</text>
+
+                <line x1="625" y1="590" x2="720" y2="590" stroke="#26a69a" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <text x="730" y="585" fill="#26a69a" font-size="10" font-weight="600">&#x20B9;1,00,000</text>
+                <text x="730" y="600" fill="#999" font-size="9">Non-refundable</text>
+
+                <line x1="625" y1="960" x2="720" y2="960" stroke="#26a69a" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <text x="730" y="948" fill="#26a69a" font-size="10" font-weight="600">Cat I/II: &#x20B9;5L</text>
+                <text x="730" y="963" fill="#26a69a" font-size="10" font-weight="600">Cat III: &#x20B9;15L</text>
+                <text x="730" y="978" fill="#999" font-size="9">Registration fee</text>
+            </svg>
+        </div>
+
+        <div class="doc-panel">
+            <h2 style="color:#fff; text-align:center; margin-bottom:24px; font-size:1.5em;">&#128203; Colour-Coded Document Requirements</h2>
+
+            <div class="doc-section">
+                <div class="doc-section-title" style="color:#ef5350;">&#9679; Legal Documents <span class="step-ref">Steps 2, 4</span></div>
+                <div class="doc-grid">
+                    <div class="doc-item doc-legal"><div class="doc-dot"></div>Trust Deed (if Trust structure)</div>
+                    <div class="doc-item doc-legal"><div class="doc-dot"></div>Partnership Deed (if LLP)</div>
+                    <div class="doc-item doc-legal"><div class="doc-dot"></div>MoA &amp; AoA (if Company)</div>
+                    <div class="doc-item doc-legal"><div class="doc-dot"></div>Certificate of Incorporation / Registration</div>
+                    <div class="doc-item doc-legal"><div class="doc-dot"></div>Board Resolution authorizing application</div>
+                    <div class="doc-item doc-legal"><div class="doc-dot"></div>SEBI Form A (Application Form)</div>
+                    <div class="doc-item doc-legal"><div class="doc-dot"></div>Private Placement Memorandum (PPM)</div>
+                </div>
+            </div>
+
+            <div class="doc-section">
+                <div class="doc-section-title" style="color:#ab47bc;">&#9679; KYC / Identity Documents <span class="step-ref">Step 4</span></div>
+                <div class="doc-grid">
+                    <div class="doc-item doc-kyc"><div class="doc-dot"></div>PAN Card of entity</div>
+                    <div class="doc-item doc-kyc"><div class="doc-dot"></div>PAN of Sponsor(s) &amp; Manager(s)</div>
+                    <div class="doc-item doc-kyc"><div class="doc-dot"></div>Aadhaar of Sponsor(s) &amp; Manager(s)</div>
+                    <div class="doc-item doc-kyc"><div class="doc-dot"></div>Passport copies (if applicable)</div>
+                    <div class="doc-item doc-kyc"><div class="doc-dot"></div>Address proof of registered office</div>
+                    <div class="doc-item doc-kyc"><div class="doc-dot"></div>CVs of Key Investment Team</div>
+                    <div class="doc-item doc-kyc"><div class="doc-dot"></div>Track record / experience proof</div>
+                </div>
+            </div>
+
+            <div class="doc-section">
+                <div class="doc-section-title" style="color:#26a69a;">&#9679; Financial Documents <span class="step-ref">Steps 4, 5, 7</span></div>
+                <div class="doc-grid">
+                    <div class="doc-item doc-financial"><div class="doc-dot"></div>CA-certified Networth Certificate (Min &#x20B9;5 Cr)</div>
+                    <div class="doc-item doc-financial"><div class="doc-dot"></div>Sponsor commitment details (2.5% / &#x20B9;5 Cr)</div>
+                    <div class="doc-item doc-financial"><div class="doc-dot"></div>Bank account details of the Fund</div>
+                    <div class="doc-item doc-financial"><div class="doc-dot"></div>Application Fee payment proof (&#x20B9;1,00,000)</div>
+                    <div class="doc-item doc-financial"><div class="doc-dot"></div>Registration Fee (&#x20B9;5L or &#x20B9;15L)</div>
+                    <div class="doc-item doc-financial"><div class="doc-dot"></div>Auditor Consent Letter</div>
+                </div>
+            </div>
+
+            <div class="doc-section">
+                <div class="doc-section-title" style="color:#5c6bc0;">&#9679; Compliance &amp; Policy Documents <span class="step-ref">Step 4</span></div>
+                <div class="doc-grid">
+                    <div class="doc-item doc-compliance"><div class="doc-dot"></div>Compliance &amp; Risk Management Framework</div>
+                    <div class="doc-item doc-compliance"><div class="doc-dot"></div>Anti-Money Laundering (AML) Policy</div>
+                    <div class="doc-item doc-compliance"><div class="doc-dot"></div>Conflict of Interest Policy</div>
+                    <div class="doc-item doc-compliance"><div class="doc-dot"></div>Regulatory History Declaration</div>
+                    <div class="doc-item doc-compliance"><div class="doc-dot"></div>KYC/AML procedures documentation</div>
+                </div>
+            </div>
+
+            <div class="doc-section">
+                <div class="doc-section-title" style="color:#8d6e63;">&#9679; Operational Documents <span class="step-ref">Steps 4, 9</span></div>
+                <div class="doc-grid">
+                    <div class="doc-item doc-operational"><div class="doc-dot"></div>Custodian details &amp; agreement (mandatory Cat III)</div>
+                    <div class="doc-item doc-operational"><div class="doc-dot"></div>Fund Manager appointment letter</div>
+                    <div class="doc-item doc-operational"><div class="doc-dot"></div>Investment committee structure</div>
+                    <div class="doc-item doc-operational"><div class="doc-dot"></div>Demat account details</div>
+                    <div class="doc-item doc-operational"><div class="doc-dot"></div>Quarterly &amp; Annual reporting templates</div>
+                </div>
+            </div>
+
+            <div class="doc-section">
+                <div class="doc-section-title" style="color:#4fc3f7;">&#128176; Fee Summary</div>
+                <div class="fee-info">
+                    <div class="fee-badge">Application Fee (All): &#x20B9;1,00,000</div>
+                    <div class="fee-badge">Registration - Cat I: &#x20B9;5,00,000</div>
+                    <div class="fee-badge">Registration - Cat II: &#x20B9;5,00,000</div>
+                    <div class="fee-badge">Registration - Cat III: &#x20B9;15,00,000</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
